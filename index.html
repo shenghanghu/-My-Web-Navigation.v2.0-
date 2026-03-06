@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="一个简洁、美观、离线可用的个人网站导航主页。" />
+    <meta name="theme-color" content="#f5f6f8" />
+
+    <title>我的导航</title>
+
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon.svg" />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="topbar__left">
+          <div class="brand">
+            <div class="brand__icon" aria-hidden="true">⌘</div>
+            <div class="brand__text">
+              <div class="brand__title">我的导航</div>
+              <div class="brand__subtitle" id="statsText">正在加载…</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar__center">
+          <label class="search" aria-label="搜索网站">
+            <span class="search__icon" aria-hidden="true">⌕</span>
+            <input
+              id="searchInput"
+              class="search__input"
+              type="search"
+              placeholder="搜索网站名称 / URL / 分类…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button id="clearSearchBtn" class="search__clear" type="button" aria-label="清空搜索">
+              ⨯
+            </button>
+          </label>
+        </div>
+
+        <div class="topbar__right">
+          <button class="chip chip--ghost" id="themeBtn" type="button" aria-label="切换主题">
+            <span class="chip__icon" aria-hidden="true">◐</span>
+            <span class="chip__text" id="themeText">系统</span>
+          </button>
+
+          <button class="btn btn--primary" id="addBtn" type="button">
+            <span class="btn__icon" aria-hidden="true">+</span>
+            添加网站
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty__card">
+            <div class="empty__title">还没有保存任何网站</div>
+            <div class="empty__desc">点击右上角“添加网站”，打造你自己的导航主页。</div>
+            <button class="btn btn--primary" id="emptyAddBtn" type="button">
+              <span class="btn__icon" aria-hidden="true">+</span>
+              添加第一个网站
+            </button>
+          </div>
+        </div>
+
+        <div id="categoryList" class="categories" aria-live="polite"></div>
+      </main>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="siteModal" aria-hidden="true">
+      <div class="modal__overlay" data-close-modal="1"></div>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__header">
+          <div>
+            <div class="modal__title" id="modalTitle">添加网站</div>
+            <div class="modal__subtitle">支持只填 URL 自动识别网站名称与图标。</div>
+          </div>
+          <button class="iconbtn" type="button" data-close-modal="1" aria-label="关闭">
+            ⨯
+          </button>
+        </div>
+
+        <form class="form" id="siteForm">
+          <div class="form__row">
+            <div class="field">
+              <label class="field__label" for="nameInput">网站名称</label>
+              <input class="field__input" id="nameInput" name="name" type="text" placeholder="例如：GitHub" />
+              <div class="field__hint">留空则根据域名自动生成。</div>
+            </div>
+
+            <div class="field field--compact">
+              <div class="field__label">图标预览</div>
+              <div class="iconPreview">
+                <img id="faviconPreview" class="iconPreview__img" alt="" />
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="urlInput">网站 URL</label>
+            <input
+              class="field__input"
+              id="urlInput"
+              name="url"
+              type="url"
+              placeholder="https://github.com"
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <div class="field__hint">支持输入 `github.com`，会自动补全为 `https://github.com`。</div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="categoryInput">分类（可选）</label>
+            <input class="field__input" id="categoryInput" name="category" type="text" placeholder="例如：开发工具 / AI 工具" />
+            <div class="chips" id="categoryChips" aria-label="快速选择分类"></div>
+          </div>
+
+          <div class="form__actions">
+            <button class="btn" type="button" data-close-modal="1">取消</button>
+            <button class="btn btn--primary" id="saveBtn" type="submit">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
